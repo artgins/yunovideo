@@ -4,6 +4,12 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.48 — 2026-11-30
+
+- gobj-ui `^7.32.13`: the title of a confirm dialog keeps the case of its translation.
+  The library put a capital letter on every word (`text-transform: capitalize`), and
+  7.32.13 takes that rule out. Its ten tests are green (e2e included), and the app is deployed.
+
 ## 1.0.47 — 2026-11-26
 
 - Adding loose files (or a folder without the File System Access API) takes a `change`
