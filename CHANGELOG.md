@@ -4,6 +4,13 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.49 — 2026-12-02
+
+- gobj-ui `^7.32.14`: a confirm dialog puts the answer that changes nothing on the left and
+  the action on the right, in the DOM too, and the red question opens with the focus on
+  cancel. This app shows no confirm dialog, so only the bundle changes. Its 14 tests are green (e2e
+  included), and the app is deployed.
+
 ## 1.0.48 — 2026-11-30
 
 - gobj-ui `^7.32.13`: the title of a confirm dialog keeps the case of its translation.
