@@ -4,6 +4,12 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.51 — 2026-12-02
+
+- gobj-ui `^7.32.16`: the answers of a confirm dialog have a space between them. This app
+  shows no confirm dialog, so only the bundle changes. Its 14 tests are green (e2e
+  included), and the app is deployed.
+
 ## 1.0.50 — 2026-12-02
 
 - gobj-ui `^7.32.15`: the delete question of the treedb editor is the red one, with the
