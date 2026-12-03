@@ -4,6 +4,11 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## Unreleased
+
+- A language chosen in Preferences is told to the shell once: up to 1.0.52 it was told twice, and every view drew
+  itself twice (found by the V105 review). The version and the deploy come with the next round.
+
 ## 1.0.52 — 2026-12-02
 
 - gobj-ui `^7.32.17`: `yui_shell_show_modal` takes `max_width`, for a dialog wider than
