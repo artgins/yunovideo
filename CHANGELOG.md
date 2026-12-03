@@ -4,10 +4,12 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
-## Unreleased
+## 1.0.53 — 2026-12-03
 
+- gobj-ui `^7.33.0`: the row count of a standard table counts the rows that the table holds, and the
+  scroll arrows of a toolbar move it at once. Its 15 tests are green (e2e included), and the app is deployed.
 - A language chosen in Preferences is told to the shell once: up to 1.0.52 it was told twice, and every view drew
-  itself twice (found by the V105 review). The version and the deploy come with the next round.
+  itself twice (found by the V105 review).
 
 ## 1.0.52 — 2026-12-02
 
