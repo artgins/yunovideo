@@ -149,7 +149,10 @@ function mt_create(gobj)
         the same in every app): how this app reads and changes its theme
         and its language. The theme is applied here and the toolbar says
         it (show_choices); the language goes through EV_SET_LOCALE, which
-        also re-translates the deck. */
+        also marks the toolbar and repaints the strip. The page tells the
+        shell of a new language AFTER set_language (gobj-ui's contract),
+        so the action is told not to: `tell_shell` false. Up to 1.0.52
+        both told it, and every view drew itself twice. */
     yui_preferences_setup({
         current_theme:    current_theme,
         set_theme:        function(theme) {
@@ -159,7 +162,7 @@ function mt_create(gobj)
         languages:        locale_list().map((l) => ({value: l.code, text: l.name})),
         current_language: current_locale,
         set_language:     function(locale) {
-            gobj_send_event(gobj, "EV_SET_LOCALE", {locale: locale}, gobj);
+            gobj_send_event(gobj, "EV_SET_LOCALE", {locale: locale, tell_shell: false}, gobj);
         },
     });
 
@@ -954,6 +957,7 @@ function ac_set_palette(gobj, event, kw, src)
     return 0;
 }
 
+/*  From the toolbar or the Preferences page. kw: {locale, tell_shell}  */
 function ac_set_locale(gobj, event, kw, src)
 {
     let code = (kw && kw.locale) || "";
@@ -963,8 +967,13 @@ function ac_set_locale(gobj, event, kw, src)
     switch_locale(code);
     set_ui_language(code);
     show_choices(gobj);
-    yui_shell_language_changed(gobj.priv.shell);
-    refresh_language(gobj.priv.$root, t);
+    /*  Not when `tell_shell` is false: the Preferences page tells the
+        shell itself after its set_language (gobj-ui's contract), and the
+        shell's translator walks document.body, $root included. */
+    if(!(kw && kw.tell_shell === false)) {
+        yui_shell_language_changed(gobj.priv.shell);
+        refresh_language(gobj.priv.$root, t);
+    }
     paint_strip(gobj);
     return 0;
 }

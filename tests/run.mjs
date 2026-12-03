@@ -43,6 +43,7 @@ const TESTS = [
     {name: "permhang",  what: "a permission that never answers, or lies, ends on the authorise bar"},
     {name: "templist",  what: "playing from the library leaves the queue alone"},
     {name: "names_dom", what: "no control without title and aria-label, two languages"},
+    {name: "preflang",  what: "a change of language is published once, from Preferences too"},
     {name: "fitmobile", what: "nothing runs off a phone's width"},
     {name: "queuereach", what: "the queue is in reach on a short screen"},
     {name: "offline",   what: "no network: it boots and plays from the device"},
