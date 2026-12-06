@@ -290,7 +290,7 @@ const fr = {
         "nothing is copied": "Vos fichiers ne sont ni copiés ni envoyés : seule une référence à ce qui est déjà sur votre disque est conservée, et rien ne quitte l’appareil. Une image de chaque vidéo est gardée ici pour que la bibliothèque puisse l’afficher — faite sur cet appareil, à partir de votre fichier.",
         "subtitles explained": "Les sous-titres sont lus à côté de chaque vidéo : un .srt ou .vtt du même nom (« Film.fr.srt » à côté de « Film.mkv »).",
         "formats explained": "Les vidéos lisibles dépendent des décodeurs de ce navigateur, pas du nom du fichier : un .mkv peut passer et un autre non. La bibliothèque indique celles qu’elle n’a pas pu lire.",
-        "sources do not persist": "Ce navigateur ne peut pas conserver les autorisations de dossier : les fichiers choisis sont donc mémorisés comme une liste figée. Les vidéos ajoutées plus tard au dossier n’apparaîtront pas.",
+        "sources do not persist": "Ce navigateur ne peut pas conserver les autorisations de dossier : les fichiers choisis sont donc mémorisés comme une liste figée. Les vidéos ajoutées plus tard au dossier apparaissent avec « Relire » sur sa ligne.",
         "your videos where you left them": "Vos vidéos, là où vous les avez laissées.",
         "about lead": "Yunovídeo lit les vidéos déjà présentes sur votre appareil — films, séries, clips — et se souvient où vous avez laissé chacune. Sans compte, sans serveur, rien n’est envoyé.",
         "help pick": "Autorisez un dossier dans Sources. Il est lu en entier, sous-dossiers compris ; rien n’est copié.",

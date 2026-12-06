@@ -290,7 +290,7 @@ const es = {
         "nothing is copied": "Tus ficheros no se copian ni se suben: solo se guarda una referencia a lo que ya está en tu disco, y nada sale del dispositivo. Se guarda aquí una imagen de cada vídeo para que la biblioteca pueda mostrarla — hecha en este dispositivo, a partir de tu fichero.",
         "subtitles explained": "Los subtítulos se leen de junto a cada vídeo: un .srt o .vtt con el mismo nombre («Peli.es.srt» al lado de «Peli.mkv»).",
         "formats explained": "Qué vídeos se pueden ver depende de los decodificadores de este navegador, no del nombre del fichero: un .mkv puede verse y otro no. La biblioteca dice cuáles no pudo leer.",
-        "sources do not persist": "Este navegador no puede guardar el permiso sobre una carpeta, así que los ficheros que elijas se recuerdan como una lista fija. Los vídeos que añadas después a la carpeta no aparecerán.",
+        "sources do not persist": "Este navegador no puede guardar el permiso sobre una carpeta, así que los ficheros que elijas se recuerdan como una lista fija. Los vídeos que añadas después a la carpeta aparecen al pulsar Releer en su fila.",
         "your videos where you left them": "Tus vídeos, donde los dejaste.",
         "about lead": "Yunovídeo reproduce los vídeos que ya tienes en el dispositivo — películas, series, clips — y recuerda dónde dejaste cada uno. Sin cuenta, sin servidor, sin subir nada.",
         "help pick": "Autoriza una carpeta en Fuentes. Se lee entera, subcarpetas incluidas; no se copia nada.",

@@ -4,6 +4,11 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.56 — 2026-12-06
+
+- In a browser that cannot keep folder permissions, the Sources header said that videos added to the folder
+  later do not appear. Since 1.0.55 they do, with Rescan, and the header now says so in the ten languages.
+
 ## 1.0.55 — 2026-12-06
 
 - Rescan is also on a folder that the browser gave as a snapshot (Firefox, a phone). A snapshot is the list

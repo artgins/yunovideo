@@ -288,7 +288,7 @@ const de = {
         "nothing is copied": "Deine Dateien werden weder kopiert noch hochgeladen: Gespeichert wird nur ein Verweis auf das, was schon auf deiner Platte liegt, und nichts verlässt das Gerät. Von jedem Video wird hier ein Bild aufbewahrt, damit die Bibliothek es zeigen kann — auf diesem Gerät aus deiner Datei gemacht.",
         "subtitles explained": "Untertitel werden neben jedem Video gelesen: eine .srt oder .vtt mit demselben Namen („Film.de.srt“ neben „Film.mkv“).",
         "formats explained": "Welche Videos laufen, hängt von den Decodern dieses Browsers ab, nicht vom Dateinamen: Eine .mkv läuft vielleicht und eine andere nicht. Die Bibliothek zeigt, welche sie nicht lesen konnte.",
-        "sources do not persist": "Dieser Browser kann keine Ordnerberechtigungen behalten, deshalb werden die gewählten Dateien als feste Liste gemerkt. Später in den Ordner gelegte Videos erscheinen nicht.",
+        "sources do not persist": "Dieser Browser kann keine Ordnerberechtigungen behalten, deshalb werden die gewählten Dateien als feste Liste gemerkt. Später in den Ordner gelegte Videos erscheinen erst mit „Neu einlesen“ in seiner Zeile.",
         "your videos where you left them": "Deine Videos, da wo du aufgehört hast.",
         "about lead": "Yunovídeo spielt die Videos ab, die schon auf deinem Gerät liegen — Filme, Serien, Clips — und merkt sich, wo du bei jedem aufgehört hast. Kein Konto, kein Server, nichts wird hochgeladen.",
         "help pick": "Gib unter Quellen einen Ordner frei. Er wird ganz gelesen, Unterordner inklusive; nichts wird kopiert.",

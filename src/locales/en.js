@@ -288,7 +288,7 @@ const en = {
         "nothing is copied": "Your files are neither copied nor uploaded: only a reference to what is already on your disk is stored, and nothing leaves the device. A picture of each video is kept here so the library can show it — made on this device, from your file.",
         "subtitles explained": "Subtitles are read from beside each video: a .srt or .vtt with the same name (“Film.es.srt” next to “Film.mkv”).",
         "formats explained": "Which videos play is up to this browser's decoders, not to the file's name: an .mkv may play and another may not. The library says which ones it could not read.",
-        "sources do not persist": "This browser cannot keep folder permissions, so the files you pick are remembered as a fixed list. Videos added to the folder later will not appear.",
+        "sources do not persist": "This browser cannot keep folder permissions, so the files you pick are remembered as a fixed list. Videos added to the folder later appear when you use Rescan on its row.",
         "your videos where you left them": "Your videos, where you left them.",
         "about lead": "Yunovídeo plays the videos already on your device — films, series, clips — and remembers where you left each one. No account, no server, nothing uploaded.",
         "help pick": "Authorise a folder in Sources. It is read whole, subfolders included; nothing is copied.",
