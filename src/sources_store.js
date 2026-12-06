@@ -190,7 +190,8 @@ function all_sources()
             kind: s.kind,
             added: s.added,
             count: s.count || 0,
-            rescannable: s.kind === "dir",
+            rescannable: s.kind === "dir" || is_folder_snapshot(s),
+            snapshot: s.kind === "files" ? (is_folder_snapshot(s) ? "folder" : "files") : "",
             seen: s.seen || 0,
             permission: r.permission,
             perm_hang: !!r.perm_hang,     // the browser did not answer the permission check
@@ -876,12 +877,14 @@ function fingerprint(f)
     return (f.name || "") + "|" + f.size + "|" + f.lastModified;
 }
 
-/*  fingerprint -> the id of the source that already holds it. */
-function files_index()
+/*  fingerprint -> the id of the source that already holds it.
+    `except`: a source left out — the one being rescanned, whose
+    own files are not "already in" anywhere else. */
+function files_index(except)
 {
     let idx = new Map();
     for(const s of S.sources) {
-        if(s.kind !== "files" || !s.files) {
+        if(s.kind !== "files" || !s.files || s.id === except) {
             continue;
         }
         for(const f of s.files) {
@@ -1132,7 +1135,7 @@ function ensure_inputs()
     `cancel` handler below).  */
 let close_last_pick = null;
 
-function pick_with_input(as_dir)
+function pick_with_input(as_dir, into)
 {
     let inputs = ensure_inputs();
     let el = as_dir ? inputs.dir : inputs.files;
@@ -1215,6 +1218,11 @@ function pick_with_input(as_dir)
                 resolve("");
                 return;
             }
+            if(into) {
+                await refill_snapshot(into, picked, files);
+                resolve(into);
+                return;
+            }
 
             /*  Whatever another source already holds is dropped here
                 and now. A snapshot has no folder above the one that
@@ -1293,6 +1301,96 @@ function top_folder_of(files)
     let rel = files[0].webkitRelativePath || "";
     let head = rel.split("/")[0];
     return head || files[0].name;
+}
+
+/*  A snapshot taken from a FOLDER pick: its paths start with the
+    folder's name. Loose files picked one by one have bare names, and
+    there is no folder to ask for again. Read from the paths, not from
+    a flag, so the snapshots stored before this existed qualify too. */
+function is_folder_snapshot(source)
+{
+    return source.kind === "files" && !!source.files && source.files.length > 0 &&
+        source.files.some((f) => (f.webkitRelativePath || "").indexOf("/") > 0);
+}
+
+
+/***************************************************************
+ *      Rescan
+ *
+ *  A folder handle is walked again. A snapshot cannot be: the
+ *  browser handed over a list of files once, and only a new pick
+ *  hands over another. So Rescan on a snapshot opens the folder
+ *  picker, and the folder chosen there REPLACES the snapshot's
+ *  files under the same source: what is new comes in, what left
+ *  goes, and the source keeps its id — and with it the lists, the
+ *  counts and the places of what is still there. Adding the
+ *  folder again, which is what the row used to suggest, could do
+ *  none of that: every file already in was dropped as a
+ *  duplicate, and what was new became a second source.
+ *
+ *  Must be called from a user gesture: the picker is opened
+ *  synchronously from here.
+ ***************************************************************/
+function rescan(id)
+{
+    let source = find(id);
+    if(!source) {
+        return Promise.resolve(0);
+    }
+    if(source.kind === "dir") {
+        return scan(id, true);
+    }
+    if(!is_folder_snapshot(source)) {
+        log_warning(`sources_store: rescan of ${source.name}: loose files have no folder to ask for again`);
+        return Promise.resolve(0);
+    }
+    return pick_with_input(true, id);
+}
+
+async function refill_snapshot(id, picked, files)
+{
+    let source = find(id);
+    if(!source) {
+        return;                     // removed while the picker was open
+    }
+    /*  Another folder would turn every stored path into a miss: the
+        paths start with the folder's name. Same rule as repick(). */
+    let name = top_folder_of(files);
+    if(name !== source.name) {
+        diag("rescan snapshot", {same_name: false});
+        S.notice = {kind: "not the same folder", name: name || "—", other: source.name, pending: false};
+        emit();
+        return;
+    }
+
+    /*  What ANOTHER source holds stays there, as at a pick. */
+    let idx = files_index(id);
+    let owners = new Set();
+    let kept = [];
+    for(const f of files) {
+        let owner = idx.get(fingerprint(f));
+        if(owner) {
+            owners.add(owner);
+        } else {
+            kept.push(f);
+        }
+    }
+    S.notice = (kept.length < files.length)
+        ? {kind: "some were already in", name: "",
+           other: names_of(Array.from(owners).map(find).filter(Boolean)),
+           skipped: files.length - kept.length, pending: false}
+        : null;
+    diag("rescan snapshot", {same_name: true, before: (source.files || []).length, after: kept.length});
+
+    source.files = kept;
+    source.seen = picked.length;
+    source.left = left_out(picked);
+    rt(id).permission = "granted";
+    emit();
+    /*  scan() takes it from here exactly as for a folder: the old
+        videos leave the library, the new list is read, the deck is
+        relinked, and the source — files included — is stored once. */
+    await scan(id, true);
 }
 
 /*  Loose files have no folder to be named after. Naming the source after
@@ -1624,6 +1722,7 @@ const __t_authorize = traced("sources_store", "authorize", authorize);
 const __t_repick = traced("sources_store", "repick", repick);
 const __t_authorize_all = traced("sources_store", "authorize_all", authorize_all);
 const __t_scan = traced("sources_store", "scan", scan);
+const __t_rescan = traced("sources_store", "rescan", rescan);
 const __t_remove_source = traced("sources_store", "remove_source", remove_source);
 
 export {
@@ -1651,5 +1750,6 @@ export {
     __t_authorize_all as authorize_all,
     pending_authorisation,
     __t_scan as scan,
+    __t_rescan as rescan,
     __t_remove_source as remove_source,
 };

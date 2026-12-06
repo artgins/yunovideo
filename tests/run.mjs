@@ -38,6 +38,7 @@ const TESTS = [
     {name: "names",     what: "what a file name says: show, season, episode, year"},
     {name: "locales",   what: "ten catalogues: no gaps, no lost placeholders"},
     {name: "rescan",    what: "a rescan leaves the deck as it was, less what left"},
+    {name: "snaprescan", what: "Rescan on a snapshot asks for the folder and refills it"},
     {name: "e2e",       what: "the walk: add, library, play, queue, subtitles, reload"},
     {name: "resume",    what: "every video comes back where it was left, after a kill"},
     {name: "permhang",  what: "a permission that never answers, or lies, ends on the authorise bar"},

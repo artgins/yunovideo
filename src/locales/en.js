@@ -85,6 +85,7 @@ const en = {
         "another tab is holding it": "Another tab of this app is open with an older version, and it is holding the database. Close it and reload this page.",
         "upload warning explained": "Your browser will ask whether to “upload” the folder. That is its generic wording for handing files to a page: nothing is sent anywhere, and there is no server to send it to.",
         "snapshot warning": "A snapshot: files added to this folder later will not appear. Add it again to refresh it.",
+        "snapshot rescan": "A snapshot of the folder. To add the files that you put in it later, use Rescan and choose the folder again.",
         "authorise": "Authorise",
         "rescan": "Rescan",
         "no sources yet": "No sources yet.",

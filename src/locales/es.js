@@ -86,6 +86,7 @@ const es = {
         "another tab is holding it": "Otra pestaña de esta app está abierta con una versión anterior y tiene la base de datos retenida. Ciérrala y recarga esta página.",
         "upload warning explained": "Tu navegador te preguntará si quieres «subir» la carpeta. Es su forma genérica de decir «entregar estos ficheros a la página»: no se envía nada a ninguna parte, y no hay servidor al que enviarlo.",
         "snapshot warning": "Es una foto fija: lo que añadas después a esta carpeta no aparecerá. Vuelve a añadirla para refrescarla.",
+        "snapshot rescan": "Es una foto fija de la carpeta: lo que le añadas después entra con Releer, que te pide elegir la carpeta otra vez.",
         "authorise": "Autorizar",
         "rescan": "Releer",
         "no sources yet": "Todavía no hay fuentes.",

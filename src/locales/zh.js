@@ -84,6 +84,7 @@ const zh = {
         "another tab is holding it": "本应用的另一个标签页正在运行旧版本并占用着数据库。请关闭它并重新加载本页。",
         "upload warning explained": "浏览器会询问是否“上传”该文件夹。那只是它对“将文件交给页面”的统称：不会向任何地方发送任何内容，也没有可以发送的服务器。",
         "snapshot warning": "这是一份快照：之后添加到此文件夹的文件不会出现。重新添加即可刷新。",
+        "snapshot rescan": "这是该文件夹的一份快照：之后添加的内容在“重新扫描”时加入，届时需要再次选择该文件夹。",
         "authorise": "授权",
         "rescan": "重新扫描",
         "no sources yet": "还没有来源。",

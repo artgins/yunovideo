@@ -39,7 +39,7 @@ import {yui_shell_of, yui_shell_navigate} from "@yuneta/gobj-ui/src/c_yui_shell.
 import {
     subscribe_sources, all_sources, fsa_supported, is_persistent,
     is_durable, write_failed, is_blocked, diagnose,
-    add_dir, add_files, authorize, repick, scan, remove_source,
+    add_dir, add_files, authorize, repick, rescan, remove_source,
     source_notice, dismiss_notice, accept_notice,
 } from "./sources_store.js";
 import {
@@ -342,6 +342,8 @@ function build_source_row(gobj, s)
     } else if(s.error) {
         state = ["div", {class: "VID_SRCSTATE is-warn", i18n: /* i18n: SOURCE_STATE_I18N_KEYS */ s.error},
             t(/* i18n: SOURCE_STATE_I18N_KEYS */ s.error)];
+    } else if(s.snapshot === "folder") {
+        state = ["div", {class: "VID_SRCSTATE VID_DIM", i18n: "snapshot rescan"}, t("snapshot rescan")];
     } else if(s.kind === "files") {
         state = ["div", {class: "VID_SRCSTATE VID_DIM", i18n: "snapshot warning"}, t("snapshot warning")];
     }
@@ -527,9 +529,12 @@ function ac_repick(gobj, event, kw, src)
     return 0;
 }
 
+/*  A folder is walked again; a snapshot asks for its folder again
+    (sources_store.rescan). Called inside the click, so the picker
+    still has the user's gesture. */
 function ac_rescan(gobj, event, kw, src)
 {
-    scan(kw.source_id, true);
+    rescan(kw.source_id);
     return 0;
 }
 

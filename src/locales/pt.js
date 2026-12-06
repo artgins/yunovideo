@@ -86,6 +86,7 @@ const pt = {
         "another tab is holding it": "Outro separador desta aplicação está aberto com uma versão anterior e está a reter a base de dados. Feche-o e recarregue esta página.",
         "upload warning explained": "O teu navegador vai perguntar se queres «carregar» a pasta. É a forma genérica de dizer «entregar estes ficheiros à página»: não é enviado nada para lado nenhum, e não há servidor para onde enviar.",
         "snapshot warning": "É uma fotografia fixa: os ficheiros acrescentados depois a esta pasta não aparecerão. Adiciona-a de novo para a atualizar.",
+        "snapshot rescan": "É uma fotografia fixa da pasta: o que lhe acrescentares depois entra com «Reler», que te pede para escolher a pasta de novo.",
         "authorise": "Autorizar",
         "rescan": "Reler",
         "no sources yet": "Ainda não há fontes.",

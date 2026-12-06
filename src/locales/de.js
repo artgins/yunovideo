@@ -85,6 +85,7 @@ const de = {
         "another tab is holding it": "Ein anderer Tab dieser App läuft noch mit einer älteren Version und hält die Datenbank fest. Schließe ihn und lade diese Seite neu.",
         "upload warning explained": "Dein Browser fragt, ob der Ordner „hochgeladen“ werden soll. Das ist seine allgemeine Formulierung für „die Dateien an die Seite übergeben“: Es wird nichts irgendwohin gesendet, und es gibt auch keinen Server dafür.",
         "snapshot warning": "Eine Momentaufnahme: später in diesen Ordner gelegte Dateien erscheinen nicht. Füge ihn erneut hinzu, um ihn zu aktualisieren.",
+        "snapshot rescan": "Eine Momentaufnahme des Ordners: Was du später hineinlegst, kommt mit „Neu einlesen“ dazu – dabei wählst du den Ordner erneut.",
         "authorise": "Freigeben",
         "rescan": "Neu einlesen",
         "no sources yet": "Noch keine Quellen.",

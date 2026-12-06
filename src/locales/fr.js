@@ -86,6 +86,7 @@ const fr = {
         "another tab is holding it": "Un autre onglet de cette application est ouvert avec une version plus ancienne et retient la base de données. Fermez-le et rechargez cette page.",
         "upload warning explained": "Votre navigateur va demander s’il faut « téléverser » le dossier. C’est sa formule générique pour « remettre ces fichiers à la page » : rien n’est envoyé nulle part, et il n’y a aucun serveur où l’envoyer.",
         "snapshot warning": "C'est un instantané : les fichiers ajoutés ensuite à ce dossier n'apparaîtront pas. Ajoutez-le de nouveau pour le rafraîchir.",
+        "snapshot rescan": "C'est un instantané du dossier : ce que vous y ajoutez ensuite arrive avec « Relire », qui vous demande de choisir à nouveau le dossier.",
         "authorise": "Autoriser",
         "rescan": "Relire",
         "no sources yet": "Pas encore de source.",

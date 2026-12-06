@@ -192,6 +192,14 @@ Files are **never copied and never uploaded**. In IndexedDB:
 A snapshot keeps only the videos and subtitles of a pick: a phone's folder is
 mostly photos.
 
+A snapshot does not change when its folder changes. To update a snapshot that
+came from a folder, use Rescan on its row and choose the same folder again. The
+new pick replaces the files of the snapshot. New videos come in, and videos
+that left the folder go. The source keeps its id, so its lists, counts and
+places stay. If you choose a folder with another name, nothing changes and the
+row tells you. A snapshot of loose files has no folder to choose again, so it
+has no Rescan.
+
 ## Languages and colours
 
 Ten languages, all bundled: Spanish, English, Chinese, Hindi, Arabic,

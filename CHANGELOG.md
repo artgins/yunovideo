@@ -4,6 +4,14 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.55 — 2026-12-06
+
+- Rescan is also on a folder that the browser gave as a snapshot (Firefox, a phone). A snapshot is the list
+  of files that the browser gave at the pick. Rescan asks for the folder again, and the same source takes
+  the new pick. New videos come in, and deleted videos go. The source keeps its id, so its lists, counts
+  and places stay. Before, the row told you to add the folder again. That did not refresh it: the files
+  already in were dropped as duplicates, and the new files became a second source. New test: `snaprescan`.
+
 ## 1.0.53 — 2026-12-03
 
 - gobj-ui `^7.33.0`: the row count of a standard table counts the rows that the table holds, and the
