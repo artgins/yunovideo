@@ -669,6 +669,21 @@ function videos_of_source(source_id)
     return S.videos.filter((v) => v.source_id === source_id).sort(by_path);
 }
 
+/*  Everything in a folder of one source, its subfolders included, in
+    the order a folder reads: what "play all" and "add all" take from
+    the folder the library is standing in. */
+function videos_below(source_id, path)
+{
+    const prefix = path ? path + "/" : "";
+    return S.videos.filter(function(v) {
+        if(v.source_id !== source_id) {
+            return false;
+        }
+        const d = dir_of(v);
+        return !path || d === path || d.startsWith(prefix);
+    }).sort(by_path);
+}
+
 function find_video(source_id, path)
 {
     return S.videos.find((v) => v.source_id === source_id && v.path === path) || null;
@@ -1866,6 +1881,7 @@ export {
     source_root_path,
     folder_level,
     videos_of_source,
+    videos_below,
     find_video,
     find_uid,
     facts_of,

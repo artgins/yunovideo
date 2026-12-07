@@ -47,6 +47,10 @@ list, already comes back where it was left.
 | **Series** | every file whose name says it is an episode, grouped by show and season, in episode order |
 | **All** | everything, by title |
 
+In Folders, the folder you stand in has Play all and Add all to the queue at the
+end of its breadcrumb. Each folder row under it has the same two buttons. They
+take every video in that folder and in its subfolders, in path order.
+
 **Sources** — the authorised folders, and the only place videos are added from.
 This is where the app says what it does with your disk.
 

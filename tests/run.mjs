@@ -43,6 +43,7 @@ const TESTS = [
     {name: "resume",    what: "every video comes back where it was left, after a kill"},
     {name: "permhang",  what: "a permission that never answers, or lies, ends on the authorise bar"},
     {name: "templist",  what: "playing from the library leaves the queue alone"},
+    {name: "folderall", what: "the folder you stand in plays or queues whole"},
     {name: "names_dom", what: "no control without title and aria-label, two languages"},
     {name: "preflang",  what: "a change of language is published once, from Preferences too"},
     {name: "fitmobile", what: "nothing runs off a phone's width"},

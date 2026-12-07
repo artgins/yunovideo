@@ -4,6 +4,14 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.57 — 2026-12-07
+
+- In the Library's Folders view, the folder you stand in has Play all and Add all to the queue, at the end
+  of its breadcrumb. Before, only its subfolders had them, so the videos of the folder itself went onto
+  the queue one press at a time. The two buttons take every video in the folder and in its subfolders, in
+  path order. A source of loose files shows its name as the last rung, so its buttons have a name too.
+  yunomúsica already had them. New test: `folderall`.
+
 ## 1.0.56 — 2026-12-06
 
 - In a browser that cannot keep folder permissions, the Sources header said that videos added to the folder

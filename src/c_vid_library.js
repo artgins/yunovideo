@@ -38,7 +38,7 @@ import {yui_shell_of, yui_shell_navigate} from "@yuneta/gobj-ui/src/c_yui_shell.
 
 import {
     subscribe, has_library, series, series_by_id, all_sorted, search,
-    folder_level, source_root_path, find_uid, queue_add, play_temp,
+    folder_level, videos_below, source_root_path, find_uid, queue_add, play_temp,
     take_open_request, sounding,
 } from "./video_store.js";
 import {subscribe_sources, all_sources} from "./sources_store.js";
@@ -262,9 +262,13 @@ function current_folder(gobj)
 }
 
 /*  The videos of a group a row stands for: a folder (everything below
-    it), a season. */
+    it), the folder the library stands in (the same), a season. */
 function group_videos(gobj, kw)
 {
+    if(kw.kind === "here") {
+        let f = current_folder(gobj);
+        return f ? videos_below(f.source_id, f.path) : [];
+    }
     if(kw.kind === "dir") {
         let f = current_folder(gobj);
         if(!f) {
@@ -384,7 +388,27 @@ function render_folders(gobj)
         return out;
     }
 
-    out.push(crumbs(gobj, f, sources.length > 1));
+    /*  The folder you stand in has the verbs its subfolders have,
+        written out: with only its videos listed below, putting them on
+        the deck took one press per video. They take everything in the
+        folder, its subfolders included, in the order it reads, like
+        the folder rows below and like yunomúsica's folder head. */
+    let here_tid = new_id();
+    let head = [crumbs(gobj, f, sources.length > 1, here_tid)];
+    if(videos_below(f.source_id, f.path).length) {
+        head.push(["div", {class: "VID_QACTIONS VID_FOLDERACTS"}, [
+            ["button", {class: "VID_QBTN button is-primary VID_PLAYHERE", type: "button",
+                        ...named_for("play all", here_tid)},
+                [ico(P.play, 15), ["span", {class: "VID_QLABEL", i18n: "play all"}, t("play all")]],
+                {click: () => gobj_send_event(gobj, "EV_PLAY_GROUP", {kind: "here"}, gobj)}],
+            ["button", {class: "VID_QBTN button VID_ADDHERE", type: "button",
+                        ...named_for("add all to queue", here_tid)},
+                [ico(P.enqueue, 15),
+                 ["span", {class: "VID_QLABEL", i18n: "add all to queue"}, t("add all to queue")]],
+                {click: () => gobj_send_event(gobj, "EV_ADD_GROUP", {kind: "here"}, gobj)}]
+        ]]);
+    }
+    out.push(["div", {class: "VID_FOLDERHEAD"}, head]);
     let level = folder_level(f.source_id, f.path);
     for(const d of level.dirs) {
         let kw = {kind: "dir", path: d.path};
@@ -410,8 +434,11 @@ function render_folders(gobj)
 }
 
 /*  Every rung back, not just one: a tree with only "back" makes you
-    climb down a step at a time to a root whose name is on screen. */
-function crumbs(gobj, f, many)
+    climb down a step at a time to a root whose name is on screen.
+    `here_tid` names the last rung, the folder you stand in: the
+    folder's buttons are named by it. A source of loose files has no
+    folder rung, so its own name stands there instead. */
+function crumbs(gobj, f, many, here_tid)
 {
     let root = source_root_path(f.source_id);
     let parts = [];
@@ -425,10 +452,14 @@ function crumbs(gobj, f, many)
     for(let i = Math.max(0, from); i < segs.length; i++) {
         let path = segs.slice(0, i + 1).join("/");
         let last = (i === segs.length - 1);
-        let tid = new_id();
+        let tid = last ? here_tid : new_id();
         parts.push(["button", {class: "VID_CRUMB" + (last ? " is-here" : ""), type: "button",
                                ...named_for("open folder", tid)}, [name_span(segs[i], tid)],
             {click: () => gobj_send_event(gobj, "EV_CRUMB", {path: path}, gobj)}]);
+    }
+    if(segs.length <= Math.max(0, from)) {
+        let s = all_sources().find((x) => x.id === f.source_id);
+        parts.push(["span", {class: "VID_CRUMB is-here"}, [name_span(s ? s.name : "", here_tid)]]);
     }
     return ["nav", {class: "VID_CRUMBS", ...named("folders")}, parts];
 }

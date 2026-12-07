@@ -1402,6 +1402,23 @@
     color: var(--vid-accent-ink);
     font-weight: 600;
 }
+/*  The folder you stand in: its rungs, and its two verbs at the end of
+    the same line (they wrap under it on a phone). */
+.VID_FOLDERHEAD {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+    margin: 0.1rem 0 0.5rem;
+    min-width: 0;
+}
+.VID_FOLDERHEAD > .VID_CRUMBS {
+    flex: 1 1 12rem;
+    margin: 0;
+}
+.VID_FOLDERACTS { flex: 0 1 auto; min-width: 0; }
+
 .VID_CRUMBS {
     display: flex;
     flex-wrap: wrap;
