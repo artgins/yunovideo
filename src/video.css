@@ -1505,18 +1505,28 @@
     text-align: start;
     cursor: pointer;
 }
+/*  The name is what you look for, at a glance and from arm's length.
+    In the plain text grey, at the size of the buttons, it read weaker
+    than "Add to queue" beside it. So it is larger than the buttons, in
+    the strong text colour, and a long name wraps instead of being cut.
+    Open, it takes the accent (below). */
 .VID_LISTNAME .VID_T1 {
     display: flex;
     align-items: center;
     gap: 0.3rem;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--bulma-text-strong, #1f1f1f);
+    white-space: normal;
 }
 .VID_LISTNAME .VID_TITLE {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 .VID_LISTNAME .VID_T2 {
     padding-inline-start: calc(18px + 0.3rem);
-    font-size: 0.82rem;
+    margin-top: 0.15rem;
+    font-size: 0.9rem;
     color: var(--bulma-text-weak, #8a8a8a);
 }
 .VID_LISTNAME .VID_FACT > span + span { margin-inline-start: 0.3rem; }

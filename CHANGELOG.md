@@ -4,6 +4,13 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.59 — 2026-12-11
+
+- In Lists, the name of a saved list is larger than the buttons below it, in the strong text color. Before,
+  it had the size of the buttons and the plain gray of the text, so it was harder to read than "Add to
+  queue". A long name goes onto a second line. Before, the end of a long name was cut. An open list still
+  shows its name in the accent color. yunomúsica 2.37.53 has the same change.
+
 ## 1.0.57 — 2026-12-07
 
 - In the Library's Folders view, the folder you stand in has Play all and Add all to the queue, at the end
