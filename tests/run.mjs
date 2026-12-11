@@ -46,6 +46,7 @@ const TESTS = [
     {name: "folderall", what: "the folder you stand in plays or queues whole"},
     {name: "names_dom", what: "no control without title and aria-label, two languages"},
     {name: "preflang",  what: "a change of language is published once, from Preferences too"},
+    {name: "ghostink",  what: "a ghost button (Delete) reads in all seven palettes"},
     {name: "fitmobile", what: "nothing runs off a phone's width"},
     {name: "queuereach", what: "the queue is in reach on a short screen"},
     {name: "offline",   what: "no network: it boots and plays from the device"},

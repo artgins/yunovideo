@@ -4,6 +4,16 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.60 — 2026-12-11
+
+- In the light scheme, the text of a ghost button (Delete, Cancel) and of a link is dark enough to read.
+  Before, it was a pale tint of the palette on a near-white card, from 1.5:1 to 3.7:1 in every palette.
+  The minimum for text is 4.5:1. The cause: Bulma takes that ink from the palette's hue at a fixed
+  lightness of its own, 58%, which the palettes never set. In the light scheme, the ink now takes the
+  palette's own link lightness, from 4.9:1 to 5.7:1. The "From the picture" palette gets a darker ink of its own
+  hue, at 5.4:1. The dark scheme does not change, at 7:1 or more. New test: `ghostink`, which measures
+  Delete in the seven palettes and in both schemes.
+
 ## 1.0.59 — 2026-12-11
 
 - In Lists, the name of a saved list is larger than the buttons below it, in the strong text color. Before,

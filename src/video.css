@@ -200,6 +200,22 @@
         color-mix(in srgb, var(--vid-accent-3) 11%, transparent));
 }
 
+/*  The ink of a link and of a ghost button (Delete, Cancel) on a light
+ *  background.
+ *
+ *  Bulma writes it as --bulma-link-text: the palette's hue and
+ *  saturation, at a lightness of Bulma's own, --bulma-link-on-scheme-l,
+ *  58% on light. The palettes above set --bulma-link-l and never that,
+ *  so on light Delete came out pastel on white, 1.5:1 to 3.7:1 in every
+ *  palette (measured 2026-12-11). On light it takes the palette's own
+ *  link lightness, which was picked to read on white. "auto" keeps a
+ *  bright default for its buttons, which carry their own ink, so its
+ *  text gets a darker twin of the same hue: 30% clears 5:1 on the card.
+ *  The dark scheme keeps Bulma's 73%, which reads at 7:1 or better. */
+[data-theme="light"] { --bulma-link-on-scheme-l: var(--bulma-link-l); }
+[data-theme="light"]:not([data-palette]),
+[data-theme="light"][data-palette="auto"] { --bulma-link-on-scheme-l: 30%; }
+
 
 
 /*======================================================================
