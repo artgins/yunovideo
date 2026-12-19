@@ -4,6 +4,10 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.66 — 2026-12-19
+
+- gobj-ui `^7.34.6`, through gobj-ui's deploy round. No change of code in the app.
+
 ## 1.0.65 — 2026-12-18
 
 - gobj-ui `^7.34.5`, through gobj-ui's deploy round. No change of code in the app.
