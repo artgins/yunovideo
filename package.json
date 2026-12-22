@@ -1,7 +1,7 @@
 {
     "name": "yunovideo",
     "private": true,
-    "version": "1.0.67",
+    "version": "1.0.68",
     "type": "module",
     "license": "MIT",
     "description": "Yunovídeo — a small, offline SPA (Vite + Yuneta gobj-ui declarative shell) that reads the videos on your device and plays them from a queue you curate. Folders are authorised once and remembered; no file is copied and no file leaves the device. Every video remembers where you left it.",
@@ -16,14 +16,14 @@
         "fixtures": "node tests/fixtures.mjs"
     },
     "dependencies": {
-        "@yuneta/gobj-js": "^7.31.0",
-        "@yuneta/gobj-ui": "^7.34.7",
+        "@yuneta/gobj-js": "^7.34.2",
+        "@yuneta/gobj-ui": "^7.34.9",
         "bulma": "^1.0.4",
-        "i18next": "^27.2.3"
+        "i18next": "^27.2.16"
     },
     "devDependencies": {
-        "acorn": "^8.19.0",
-        "playwright": "^1.65.1",
-        "vite": "^8.3.8"
+        "acorn": "^8.19.2",
+        "playwright": "^1.66.1",
+        "vite": "^8.4.5"
     }
 }
