@@ -4,6 +4,12 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.69 — 2026-12-23
+
+- gobj-ui `^7.35.1`, through gobj-ui's deploy round: the soft colors of the tags,
+  the buttons and the notifications are dark in the dark theme. No change of code
+  in the app.
+
 ## 1.0.68 — 2026-12-22
 
 - gobj-ui `^7.34.9`, through gobj-ui's deploy round, and gobj-js `^7.34.2`, i18next
