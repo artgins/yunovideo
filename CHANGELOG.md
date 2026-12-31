@@ -4,6 +4,12 @@ Each release of `@yuneta/gobj-ui` reaches this app through gobj-ui's deploy
 round, which raises the range and the third number of the app's version, and
 builds, tests and deploys it; the line of each round is written here after it.
 
+## 1.0.78 — 2026-12-31
+
+- gobj-ui and gobj-js `^7.45.0`, through gobj-ui's deploy round: the Escape key
+  closes every overlay of the shell, and a table keeps the focus of the keyboard
+  when it gets new data. No change of code in the app.
+
 ## 1.0.77 — 2026-12-29
 
 - gobj-ui `^7.44.0`, through gobj-ui's deploy round: on a phone, the title of a
